@@ -23,13 +23,33 @@
 
 ## Description
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+NestJS backend for a habit-tracking application. The API currently includes user registration backed by MongoDB.
 
 ## Project setup
 
 ```bash
 $ npm install
 ```
+
+## Local configuration
+
+Copy `.env.example` to `.env`, set `MONGODB_URI` to a reachable MongoDB instance, and set `JWT_SECRET` to a newly generated random secret of at least 32 bytes. The example uses a local database named `habit_tracker`. Start MongoDB before starting the API.
+
+```bash
+$ cp .env.example .env
+$ openssl rand -base64 32
+$ npm run start:dev
+```
+
+The API uses the `/api/v1` prefix and listens on port `8089` by default (override with `PORT`). Put the generated secret into `.env` as `JWT_SECRET` before starting the API.
+
+- Sign up: `POST /api/v1/users/register` with `name`, `email`, and `password`.
+- Log in: `POST /api/v1/auth/login` with `email` and `password`. The response contains an `accessToken` and safe user details.
+- For protected endpoints, send `Authorization: Bearer <accessToken>`. Access tokens expire after 15 minutes; log in again to get a new one.
+
+Passwords are hashed before persistence and never included in responses. Unknown request fields are rejected.
+
+The e2e tests require the MongoDB instance configured by `MONGODB_URI` to be available.
 
 ## Compile and run the project
 
